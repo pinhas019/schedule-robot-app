@@ -4,15 +4,26 @@
   const frame = $("frame");
 
   function show(id) {
-    ["loading", "offline", "blocked"].forEach((s) => $(s).classList.toggle("show", s === id));
+    ["loading", "offline", "blocked", "home"].forEach((s) => $(s).classList.toggle("show", s === id));
     frame.hidden = id !== "frame";
   }
 
   $("open-direct").href = cfg.appUrl;
 
+  $("home-open").href = cfg.appUrl;
+  const standalone =
+    window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+
   // --- Load the Apps Script web app ---
   function load() {
     if (!navigator.onLine) return show("offline");
+    if (cfg.mode !== "embed") {
+      // Installed app: go straight to the schedule. In a browser: show the
+      // install/open page so people can install it first.
+      if (standalone) { show("loading"); location.replace(cfg.appUrl); }
+      else show("home");
+      return;
+    }
     show("loading");
     let loaded = false;
     frame.addEventListener("load", () => { loaded = true; show("frame"); }, { once: true });
@@ -32,7 +43,7 @@
     }
   });
   $("fallback-open").href = cfg.appUrl;
-  window.addEventListener("online", () => { if (frame.hidden) load(); });
+  window.addEventListener("online", () => { if ($("offline").classList.contains("show")) load(); });
   load();
 
   // --- Service worker (makes it installable + offline shell) ---
@@ -51,14 +62,17 @@
   window.addEventListener("beforeinstallprompt", (e) => {
     e.preventDefault();
     deferred = e;
-    if (!isStandalone && !dismissed) bar.classList.add("show");
+    $("home-install").hidden = false;
+    if (!isStandalone && !dismissed && cfg.mode === "embed") bar.classList.add("show");
   });
+  $("home-install").onclick = () => $("install-btn").onclick();
   $("install-btn").onclick = async () => {
     if (deferred) {
       deferred.prompt();
       await deferred.userChoice;
       deferred = null;
       bar.classList.remove("show");
+      $("home-install").hidden = true;
     }
   };
   window.addEventListener("appinstalled", () => bar.classList.remove("show"));
@@ -69,6 +83,7 @@
   if (isIOS && !isStandalone && !dismissed) {
     $("install-text").innerHTML = "To install: tap <b>Share</b> &#x2191; then <b>Add to Home Screen</b>";
     $("install-btn").style.display = "none";
-    bar.classList.add("show");
+    if (cfg.mode === "embed") bar.classList.add("show");
+    $("home-text").innerHTML = "To install: tap <b>Share</b> &#x2191; then <b>Add to Home Screen</b>. Or open the schedule now.";
   }
 })();

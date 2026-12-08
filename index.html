@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Schedule Robot</title>
+  <meta name="theme-color" content="#2563eb">
+  <meta name="description" content="Schedule Robot – install on your phone or computer.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" href="icons/favicon-32.png">
+  <!-- iPhone / iPad home-screen support -->
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Schedule">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="install-bar">
+    <span id="install-text">Install Schedule Robot on this device</span>
+    <button class="btn" id="install-btn">Install</button>
+    <button class="close" id="install-close" aria-label="Close">&times;</button>
+  </div>
+
+  <div class="screen show" id="loading">
+    <div class="spinner"></div>
+    <p>Loading schedule…</p>
+  </div>
+
+  <div class="screen" id="offline">
+    <img src="icons/icon-192.png" alt="">
+    <h1>You're offline</h1>
+    <p>Connect to the internet to see the schedule.</p>
+    <button class="btn" onclick="location.reload()">Try again</button>
+  </div>
+
+  <div class="screen" id="blocked">
+    <img src="icons/icon-192.png" alt="">
+    <h1>Schedule Robot</h1>
+    <p>The schedule couldn't be shown inside the app. Tap below to open it.</p>
+    <a class="btn" id="open-direct" target="_self">Open schedule</a>
+    <button class="btn secondary" onclick="location.reload()">Try again</button>
+  </div>
+
+  <iframe id="frame" title="Schedule Robot" hidden
+          allow="clipboard-read; clipboard-write; fullscreen"
+          referrerpolicy="no-referrer-when-downgrade"></iframe>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

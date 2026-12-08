@@ -19,7 +19,19 @@
     frame.src = cfg.appUrl;
     // If Google refuses to be framed (or it's very slow), offer a direct link.
     setTimeout(() => { if (!loaded) show("blocked"); }, 15000);
+    // A refused frame still fires "load" (blank page), so also wait for the
+    // script's "ready" message; without it, show an "Open schedule" bar.
+    setTimeout(() => { if (!ready) $("fallback-bar").classList.add("show"); }, 8000);
   }
+
+  let ready = false;
+  window.addEventListener("message", (e) => {
+    if (e.data && e.data.type === "schedule-robot-ready") {
+      ready = true;
+      $("fallback-bar").classList.remove("show");
+    }
+  });
+  $("fallback-open").href = cfg.appUrl;
   window.addEventListener("online", () => { if (frame.hidden) load(); });
   load();
 

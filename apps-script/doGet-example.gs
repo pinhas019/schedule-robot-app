@@ -13,3 +13,12 @@ function doGet(e) {
       .addMetaTag('viewport', 'width=device-width, initial-scale=1')        // ADD: proper mobile scaling
       .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);        // ADD: allow the app wrapper to show it
 }
+
+/**
+ * OPTIONAL (recommended): add this to the bottom of your index.html in Apps Script.
+ * It tells the app the schedule loaded, which hides the "Schedule not showing?" bar.
+ *
+ * <script>
+ *   try { window.top.postMessage({ type: 'schedule-robot-ready' }, '*'); } catch (e) {}
+ * </script>
+ */

@@ -1,6 +1,6 @@
 // Service worker: caches the app shell so the app installs and opens offline.
 // The schedule itself is loaded live from Google Apps Script.
-const CACHE = "schedule-robot-v1";
+const CACHE = "schedule-robot-v2";
 const SHELL = [
   "./", "./index.html", "./config.js", "./app.js", "./style.css",
   "./manifest.webmanifest",

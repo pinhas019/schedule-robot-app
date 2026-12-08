@@ -48,7 +48,7 @@
 
   // --- Service worker (makes it installable + offline shell) ---
   if ("serviceWorker" in navigator) {
-    window.addEventListener("load", () => navigator.serviceWorker.register("sw.js"));
+    window.addEventListener("load", () => navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }));
   }
 
   // --- Install prompt ---
